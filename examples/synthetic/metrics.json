@@ -1,0 +1,338 @@
+{
+  "engine": "sqlite/sklearn",
+  "source": "synthetic",
+  "seed": 42,
+  "quality": {
+    "patients": {
+      "bronze": 2500,
+      "silver": 2500,
+      "excluded": 0
+    },
+    "admissions": {
+      "bronze": 5046,
+      "silver": 5046,
+      "excluded": 0
+    },
+    "icustays": {
+      "bronze": 3643,
+      "silver": 3643,
+      "excluded": 0
+    },
+    "chartevents": {
+      "bronze": 843444,
+      "silver": 840194,
+      "excluded": 3250
+    },
+    "labevents": {
+      "bronze": 37411,
+      "silver": 37411,
+      "excluded": 0
+    }
+  },
+  "unit_utilization": [
+    {
+      "careunit": "Cardiac ICU",
+      "stays": 1198,
+      "patients": 1063,
+      "icu_bed_days": 3990.58,
+      "mean_icu_days": 3.33,
+      "prolonged_stays": 566
+    },
+    {
+      "careunit": "Medical ICU",
+      "stays": 1243,
+      "patients": 1094,
+      "icu_bed_days": 4008.25,
+      "mean_icu_days": 3.22,
+      "prolonged_stays": 562
+    },
+    {
+      "careunit": "Surgical ICU",
+      "stays": 1202,
+      "patients": 1064,
+      "icu_bed_days": 4051.72,
+      "mean_icu_days": 3.37,
+      "prolonged_stays": 569
+    }
+  ],
+  "admission_summary": [
+    {
+      "admission_type": "ELECTIVE",
+      "admissions": 1014,
+      "mean_hospital_days": 3.85,
+      "in_hospital_deaths": 31
+    },
+    {
+      "admission_type": "EW EMER.",
+      "admissions": 4032,
+      "mean_hospital_days": 3.73,
+      "in_hospital_deaths": 158
+    }
+  ],
+  "models": {
+    "prolonged_icu": {
+      "split": {
+        "train": {
+          "rows": 2237,
+          "patients": 1594,
+          "positives": 1196
+        },
+        "validation": {
+          "rows": 493,
+          "patients": 358,
+          "positives": 251
+        },
+        "test": {
+          "rows": 525,
+          "patients": 369,
+          "positives": 250
+        }
+      },
+      "features": [
+        "age",
+        "hr_mean",
+        "hr_min",
+        "hr_max",
+        "hr_n",
+        "sbp_mean",
+        "sbp_min",
+        "sbp_max",
+        "sbp_n",
+        "resp_mean",
+        "resp_min",
+        "resp_max",
+        "resp_n",
+        "spo2_mean",
+        "spo2_min",
+        "spo2_max",
+        "spo2_n",
+        "temp_mean",
+        "temp_min",
+        "temp_max",
+        "temp_n",
+        "creatinine_mean",
+        "creatinine_min",
+        "creatinine_max",
+        "creatinine_n",
+        "lactate_mean",
+        "lactate_min",
+        "lactate_max",
+        "lactate_n",
+        "wbc_mean",
+        "wbc_min",
+        "wbc_max",
+        "wbc_n",
+        "glucose_mean",
+        "glucose_min",
+        "glucose_max",
+        "glucose_n"
+      ],
+      "status": "trained",
+      "selected": "random_forest",
+      "validation": {
+        "logistic_regression": {
+          "n": 493,
+          "prevalence": 0.5091277890466531,
+          "threshold": 0.35,
+          "average_precision": 0.7831227320030938,
+          "roc_auc": 0.7847947054756181,
+          "f1": 0.7482993197278912,
+          "precision": 0.6528189910979229,
+          "recall": 0.8764940239043825,
+          "brier": 0.19132034598116499,
+          "confusion": {
+            "tn": 125,
+            "fp": 117,
+            "fn": 31,
+            "tp": 220
+          }
+        },
+        "random_forest": {
+          "n": 493,
+          "prevalence": 0.5091277890466531,
+          "threshold": 0.35,
+          "average_precision": 0.7950716805067137,
+          "roc_auc": 0.7963847090974945,
+          "f1": 0.7542087542087542,
+          "precision": 0.6530612244897959,
+          "recall": 0.8924302788844621,
+          "brier": 0.18494373992319482,
+          "confusion": {
+            "tn": 123,
+            "fp": 119,
+            "fn": 27,
+            "tp": 224
+          }
+        }
+      },
+      "test": {
+        "n": 525,
+        "prevalence": 0.47619047619047616,
+        "threshold": 0.35,
+        "average_precision": 0.7733089765149584,
+        "roc_auc": 0.8099054545454545,
+        "f1": 0.7331189710610932,
+        "precision": 0.6129032258064516,
+        "recall": 0.912,
+        "brier": 0.17983287498117806,
+        "confusion": {
+          "tn": 131,
+          "fp": 144,
+          "fn": 22,
+          "tp": 228
+        }
+      },
+      "prevalence_baseline": {
+        "n": 525,
+        "prevalence": 0.47619047619047616,
+        "threshold": 0.5,
+        "average_precision": 0.47619047619047616,
+        "roc_auc": 0.5,
+        "f1": 0.6451612903225806,
+        "precision": 0.47619047619047616,
+        "recall": 1.0,
+        "brier": 0.2528499927236861,
+        "confusion": {
+          "tn": 0,
+          "fp": 275,
+          "fn": 0,
+          "tp": 250
+        }
+      }
+    },
+    "readmission": {
+      "split": {
+        "train": {
+          "rows": 2151,
+          "patients": 1531,
+          "positives": 684
+        },
+        "validation": {
+          "rows": 470,
+          "patients": 345,
+          "positives": 155
+        },
+        "test": {
+          "rows": 509,
+          "patients": 359,
+          "positives": 174
+        }
+      },
+      "features": [
+        "age",
+        "hr_mean",
+        "hr_min",
+        "hr_max",
+        "hr_n",
+        "sbp_mean",
+        "sbp_min",
+        "sbp_max",
+        "sbp_n",
+        "resp_mean",
+        "resp_min",
+        "resp_max",
+        "resp_n",
+        "spo2_mean",
+        "spo2_min",
+        "spo2_max",
+        "spo2_n",
+        "temp_mean",
+        "temp_min",
+        "temp_max",
+        "temp_n",
+        "creatinine_mean",
+        "creatinine_min",
+        "creatinine_max",
+        "creatinine_n",
+        "lactate_mean",
+        "lactate_min",
+        "lactate_max",
+        "lactate_n",
+        "wbc_mean",
+        "wbc_min",
+        "wbc_max",
+        "wbc_n",
+        "glucose_mean",
+        "glucose_min",
+        "glucose_max",
+        "glucose_n",
+        "hospital_days",
+        "icu_days",
+        "icu_stays",
+        "prior_admissions"
+      ],
+      "status": "trained",
+      "selected": "random_forest",
+      "validation": {
+        "logistic_regression": {
+          "n": 470,
+          "prevalence": 0.32978723404255317,
+          "threshold": 0.25,
+          "average_precision": 0.521901453785151,
+          "roc_auc": 0.7060931899641576,
+          "f1": 0.5714285714285714,
+          "precision": 0.4528301886792453,
+          "recall": 0.7741935483870968,
+          "brier": 0.1976573276755922,
+          "confusion": {
+            "tn": 170,
+            "fp": 145,
+            "fn": 35,
+            "tp": 120
+          }
+        },
+        "random_forest": {
+          "n": 470,
+          "prevalence": 0.32978723404255317,
+          "threshold": 0.25,
+          "average_precision": 0.5481811800902066,
+          "roc_auc": 0.7152483358934971,
+          "f1": 0.5769230769230769,
+          "precision": 0.45977011494252873,
+          "recall": 0.7741935483870968,
+          "brier": 0.19366032219061255,
+          "confusion": {
+            "tn": 174,
+            "fp": 141,
+            "fn": 35,
+            "tp": 120
+          }
+        }
+      },
+      "test": {
+        "n": 509,
+        "prevalence": 0.3418467583497053,
+        "threshold": 0.25,
+        "average_precision": 0.5543780150721758,
+        "roc_auc": 0.7380168124892776,
+        "f1": 0.6137339055793991,
+        "precision": 0.4897260273972603,
+        "recall": 0.8218390804597702,
+        "brier": 0.1931817899897677,
+        "confusion": {
+          "tn": 186,
+          "fp": 149,
+          "fn": 31,
+          "tp": 143
+        }
+      },
+      "prevalence_baseline": {
+        "n": 509,
+        "prevalence": 0.3418467583497053,
+        "threshold": 0.5,
+        "average_precision": 0.3418467583497053,
+        "roc_auc": 0.5,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "brier": 0.22555661921824588,
+        "confusion": {
+          "tn": 335,
+          "fp": 0,
+          "fn": 174,
+          "tp": 0
+        }
+      }
+    }
+  }
+}

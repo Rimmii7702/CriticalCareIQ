@@ -1,0 +1,15 @@
+{
+  "source": "synthetic",
+  "seed": 42,
+  "patients": 2500,
+  "vital_intervals": 48,
+  "observation_end": "2152-01-01 00:00:00",
+  "rows": {
+    "patients": 2500,
+    "admissions": 5046,
+    "icustays": 3643,
+    "chartevents": 843444,
+    "labevents": 37411
+  },
+  "warning": "Fictional data with deliberately simulated associations; not evidence of clinical performance."
+}

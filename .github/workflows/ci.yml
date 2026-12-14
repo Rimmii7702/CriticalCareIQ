@@ -1,0 +1,32 @@
+name: CriticalCareIQ CI
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+  spark-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SPARK_LOCAL_IP: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pip install -r requirements-spark.txt -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: python -m criticalcareiq generate --output data/ci --patients 350 --vital-intervals 8
+      - run: python -m criticalcareiq run --engine reference --input data/ci --source synthetic --output runs/reference
+      - run: python -m criticalcareiq run --engine spark --input data/ci --source synthetic --output runs/spark --partitions 4 --hive
+      - run: python tests/compare_engines.py runs/reference/metrics.json runs/spark/metrics.json

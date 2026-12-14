@@ -1,0 +1,23 @@
+# Never version data, model artifacts, or local reports from real patients.
+/data/
+/runs/
+/warehouse/
+*.csv
+*.csv.gz
+*.parquet
+*.sqlite
+*.sqlite3
+*.db
+*.joblib
+*.pkl
+*.log
+*.zip
+metastore_db/
+derby.log
+spark-warehouse/
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.ipynb_checkpoints/
